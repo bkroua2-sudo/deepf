@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepfake pour de bon | Atelier interactif</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">◆ DEEPFAKE POUR DE BON</div>
+  <div class="tag">ATELIER PÉDAGOGIQUE • MÉDIAS SYNTHÉTIQUES</div>
+</header>
+
+<main>
+  <div class="eyebrow">Comprendre • Tester • Vérifier</div>
+  <h1>Bienvenue dans Deepfake pour de bon !</h1>
+  <p>Apprends à repérer les indices d’un contenu audio ou image généré par l’IA.</p>
+
+  <nav>
+    <button class="tab active" data-page="quiz">1. Quiz</button>
+    <button class="tab" data-page="inspecteur">2. Inspecteur</button>
+    <button class="tab" data-page="laboratoire">4. Laboratoire multimédia</button>
+  </nav>
+
+  <!-- 1. QUIZ -->
+  <section id="quiz" class="page">
+    <div class="card">
+      <span class="eyebrow">Défi interactif</span>
+      <h2>Vrai ou faux ?</h2>
+      <p id="counter"></p>
+      <p id="question"></p>
+      <div id="media"></div>
+      <button id="realBtn">Cela semble authentique</button>
+      <button id="fakeBtn">Cela semble synthétique</button>
+      <div id="result" class="box" hidden></div>
+      <p>
+        <button id="nextBtn">Question suivante →</button>
+        <button id="restartBtn">Recommencer</button>
+      </p>
+      <p class="small">Important : ce quiz est un outil pédagogique. Il ne détecte pas automatiquement les deepfakes.</p>
+    </div>
+    <div class="card">Ton score : <strong id="score"></strong></div>
+  </section>
+
+  <!-- 2. INSPECTEUR -->
+  <section id="inspecteur" class="page" hidden>
+    <div class="card">
+      <span class="eyebrow">Inspecteur Deepfake</span>
+      <h2>Les indices à vérifier</h2>
+      <ul>
+        <li><strong>Audio :</strong> la voix est-elle naturelle et le rythme cohérent ?</li>
+        <li><strong>Image :</strong> observe le visage, les yeux, les mains, l'éclairage et l'arrière-plan.</li>
+        <li><strong>Source :</strong> vérifie l'origine, la date et la fiabilité du compte.</li>
+      </ul>
+      <p>Ces signes ne sont pas une preuve à eux seuls. Il faut recouper les informations.</p>
+
+      <h2>Tester une image</h2>
+      <input type="file" id="inspectFile" accept="image/*">
+      <div id="inspectResult" class="box">Le résultat de l'analyse apparaîtra ici.</div>
+    </div>
+  </section>
+  <!-- 4. LABORATOIRE -->
+  <section id="laboratoire" class="page" hidden>
+    <div class="card">
+      <h2>Analyse d'une image</h2>
+      <input type="file" id="imageInput" accept="image/*">
+      <img id="imagePreview" alt="Image importée" hidden>
+      <p id="imageInfo" class="info"></p>
+      <p>Une image numérique est composée de pixels. Chaque pixel a des valeurs RGB : Rouge, Vert et Bleu.</p>
+    </div>
+    <div class="card">
+      <h2>Analyse d'un audio</h2>
+      <input type="file" id="audioInput" accept="audio/*">
+      <audio id="audioPreview" controls hidden></audio>
+      <p id="audioInfo" class="info"></p>
+      <p>Un audio numérique est constitué d'échantillons. La fréquence d'échantillonnage est le nombre d'échantillons par seconde. Mono = 1 canal, stéréo = 2 canaux.</p>
+    </div>
+  </section>
+</main>
+
+<footer>Projet universitaire • Deepfake pour de bon • Réalisé par : Roua Boukadida et Kods Jderi</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="script.js"></script>
+<script src="detecteur.js"></script>
+</body>
+</html>
